@@ -66,10 +66,11 @@ app.get("/publishers", async(req, res) => {
     try {
         connection = await sql.connect(dbConfig);
         const request = connection.request();
-        const result = await request.query(c)
+        const result = await request.query('SELECT PublisherID, Name FROM Publisher');
+        res.status(200).json(result.recordset);
     } catch (err) {
         console.error(err);
-        res.status(200).json({error: 'Database error'});
+        res.status(500).json({error: 'Database error'});
     } finally{
         if (connection) await connection.close();
     }
