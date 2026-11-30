@@ -38,17 +38,26 @@ app.get('/categories', (req, res) => {
         { id: 3, name: 'Biography' }
     ]);
 });
+//creates API endpoint, req represents incoming request, 
+// res represents response sent
 app.get("/authors", async (req, res) => {
     let connection;
     try {
+        // connect to SQL server
         connection = await sql.connect(dbConfig);
+        // state SQL query
         const sqlQuery = "SELECT AuthorID, Name FROM Author";
+        // create request
         const request = connection.request();
+        //executes request
         const result = await request.query(sqlQuery);
+        // returns results
         res.json(result.recordset);
     } catch (err) {
+        //returns error 
         res.status(500).json({ error: "Database error"});
     } finally {
+        //close connection
         if (connection) await connection.close();
     }
 });
