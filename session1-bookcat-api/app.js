@@ -27,9 +27,6 @@ res.json({ connected: true, authors: result.recordset[0].Total });
 res.status(500).json({ connected: false, error: err.message });
 }
 });
-app.listen(3000, () => {
-    console.log('Listening on port 3000');
-});
 
 app.get('/categories', (req, res) => {
     res.json([
@@ -74,4 +71,7 @@ app.get("/publishers", async(req, res) => {
     } finally{
         if (connection) await connection.close();
     }
+});
+app.listen(3000, () => {
+    console.log('Listening on port 3000');
 });
