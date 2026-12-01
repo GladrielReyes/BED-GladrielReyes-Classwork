@@ -1,7 +1,7 @@
 app.get("/authors", async (req, res) => {
     let connection;
     try {
-        connection = await sql.connect(dgConfig);
+        connection = await sql.connect(dbConfig);
         const sqlQuery = "SELECT AuthorID, Name FROM Author";
         const request = connection.request();
         const result = await request.query(sqlQuery);
