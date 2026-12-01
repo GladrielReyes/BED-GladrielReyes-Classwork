@@ -1,10 +1,10 @@
 const sql = require('mssql');
 
-constdgConfig = {
+const dbConfig = {
     server: 'localhost',
     database: 'NPBookstore',
-    user: 'gladriel_heh',
-    password: 'Ri3l',
+    user: 'gladrielheh',
+    password: 'ri3l',
     options: {
         trustServerCertificate: true}
 };
