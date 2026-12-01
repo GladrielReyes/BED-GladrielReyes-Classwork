@@ -12,3 +12,7 @@ app.get("/authors", async (req, res) => {
         if (connection) await connection.close();
     }
 });
+app.listen(3000, () => {
+    console.log('Listening on port 3000');
+});
+
