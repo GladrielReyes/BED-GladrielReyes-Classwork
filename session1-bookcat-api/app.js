@@ -14,6 +14,8 @@ const dbConfig = {
     password: process.env.DB_PASSWORD,
     options: {trustServerCertificate: true },
 }
+console.log("SQL Server:", process.env.DB_SERVER);
+console.log("Database:", process.env.DB_NAME);
 
 app.get('/', (req, res) => {
     res.send('Welcome to the Book Category API');
@@ -57,7 +59,10 @@ app.get("/authors", async (req, res) => {
         res.json(result.recordset);
     } catch (err) {
         //returns error 
-        res.status(500).json({ error: "Database error"});
+        console.error("ERROR:", err);
+
+    res.status(500).json({
+        error: err.message});
     } finally {
         //close connection
         if (connection) await connection.close();

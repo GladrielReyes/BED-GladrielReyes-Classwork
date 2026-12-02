@@ -1,10 +1,9 @@
-const sql = require('mssql');
+/*const sql = require('mssql');
 
 const dbConfig = {
-    server: 'localhost',
+    server: 'localhost\\SQLEXPRESS',
     database: 'NPBookstore',
     user: 'gladrielheh',
     password: 'ri3l',
-    options: {
-        trustServerCertificate: true}
-};
+    options: {trustServerCertificate: true}
+};*/
