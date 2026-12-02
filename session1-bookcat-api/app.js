@@ -1,5 +1,13 @@
 require('dotenv').config();
 
+const express = require('express');
+const sql = require('mssql');
+const joi = require('joi');
+const dbConfig = require('./dbConfig');
+
+const app = express();
+app.use(express.json());
+
 const dbConfig = {
     server: process.env.DB_SERVER,
     database: process.env.DB_NAME,
@@ -7,9 +15,7 @@ const dbConfig = {
     password: process.env.DB_PASSWORD,
     options: {trustServerCertificate: true },
 }
-const express = require('express');
-const sql = require('mssql'); // new line
-const app = express();
+
 app.get('/', (req, res) => {
     res.send('Welcome to the Book Category API');
 });
