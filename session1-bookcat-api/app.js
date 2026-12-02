@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const sql = require('mssql');
-const Joi = require('joi');
+const joi = require('joi');
 const dbConfig = require('./dbConfig');
 
 const app = express();
